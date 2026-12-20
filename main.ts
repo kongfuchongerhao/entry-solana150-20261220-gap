@@ -133,8 +133,9 @@ function targetWeights(seq: number): Map<string, number> {
   }
 
   // Guardrail insurance for the minimum-trades bar (8): from bar 36 on,
-  // if fewer than 8 fills have landed and no sleeve wants anything, hold
-  // the two relative-strength leaders at 12% each so trades still occur.
+  // if fewer than 8 fills have happened and no sleeve wants anything,
+  // hold the two relative-strength leaders at 12% each so the entry
+  // still clears the bar instead of sitting in cash all window.
   if (targets.size === 0 && seq >= 36 && tradesSeen < 8 && barsSeen > DIP_LOOKBACK) {
     const ranked = scored(DIP_LOOKBACK).sort((a, b) => b.z - a.z);
     for (const { symbol } of ranked.slice(0, 2)) add(symbol, 0.12);
